@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: kidney-guard-backend
+    env: python
+    buildCommand: pip install --upgrade pip setuptools wheel && pip install -r requirements.txt
+    startCommand: gunicorn app:app
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false # You will set this in Render Dashboard
+      - key: PYTHON_VERSION
+        value: 3.11.0
